@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Avatar Maker — PRO (Client-side)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light">
+  <header>
+    <h1>Avatar Maker — PRO</h1>
+    <div class="top-actions">
+      <button id="themeBtn">Switch to Dark</button>
+      <button id="unlockBtn">Unlock Premium (Demo)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls card">
+      <label class="file-label">
+        <input id="fileInput" type="file" accept="image/*">
+        <span>Select Photo</span>
+      </label>
+
+      <div class="row">
+        <label>Choose Style</label>
+        <select id="styleSelect">
+          <option value="original">Original (Crop)</option>
+          <option value="pixel">Pixelate</option>
+          <option value="posterize">Cartoon / Posterize</option>
+          <option value="sketch">Sketch</option>
+          <option value="neon">Neon Glow</option>
+          <option value="grayscale">Grayscale</option>
+          <option value="vector">Vector-ish</option>
+          <option value="anime">Anime-ish (Premium)</option>
+          <option value="advanced-cartoon">Cartoonify v2 (Premium)</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>Background</label>
+        <select id="bgSelect">
+          <option value="transparent">Transparent</option>
+          <option value="#ffffff">White</option>
+          <option value="#000000">Black</option>
+          <option value="#ffde59">Yellow</option>
+          <option value="#ffd1dc">Pink</option>
+          <option value="#bfe9ff">Blue</option>
+          <option value="#2dd4bf">Teal</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>Size (px)</label>
+        <select id="sizeSelect">
+          <option value="512">512 × 512</option>
+          <option value="1024">1024 × 1024 (HD)</option>
+          <option value="2048">2048 × 2048 (Very HD)</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>Upscale</label>
+        <select id="upscaleSelect">
+          <option value="1">No Upscale</option>
+          <option value="2">2× Nearest (fast)</option>
+          <option value="4">4× Nearest (fast)</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>Background Remove</label>
+        <button id="bgRemoveBtn">Remove Background (heuristic)</button>
+      </div>
+
+      <div class="actions">
+        <button id="applyBtn" class="primary" disabled>Apply Style</button>
+        <button id="downloadPng" disabled>Download PNG</button>
+        <button id="downloadWebp" disabled>Download WEBP</button>
+      </div>
+
+      <p class="hint">Tip: Use a clear face photo, square crop works best. Premium styles require unlocking (demo unlock provided).</p>
+    </section>
+
+    <section class="preview card">
+      <h3>Preview</h3>
+      <div id="previewWrap">
+        <canvas id="previewCanvas" width="512" height="512"></canvas>
+      </div>
+      <div class="template-list">
+        <h4>Templates (Premium)</h4>
+        <div class="templates">
+          <div class="tpl" data-name="gold" data-premium="true">Golden Frame</div>
+          <div class="tpl" data-name="neon" data-premium="true">Neon Frame</div>
+          <div class="tpl" data-name="simple" data-premium="false">Simple Circle</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Built for creators — this is a client-side demo. For ML-style avatars (anime / SD), server integration is needed.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
